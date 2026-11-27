@@ -34,7 +34,15 @@ nouns and verbs, and the Indian freedom movement.
 
 ## Run it
 
-Open `index.html` in a browser. That is all — no install, no build.
+With Docker Compose:
+
+```bash
+docker compose up --build
+```
+
+Then open http://localhost:8000/
+
+Or open `index.html` in a browser directly.
 
 No secret keys or API tokens are needed. The app starts as it is.
 Speech features need a browser with Web Speech API support
@@ -55,7 +63,7 @@ with the browser's text-to-speech in English, Telugu or Hindi.
 
 ## Links
 
-- Live demo: <!-- add link -->
+- Live demo: https://hari564-tech.github.io/swarvidya/
 - Demo video (under 3 minutes): <!-- add YouTube link -->
 
 ## Author
