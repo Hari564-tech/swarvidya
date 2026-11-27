@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SwarVidya — Voice-First Learning Companion</title>
+<meta name="description" content="SwarVidya helps Indian school students learn by speaking in Telugu, Hindi or simple English.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">🎙️</span>
+      <span class="brand-name">SwarVidya</span>
+    </div>
+    <nav class="header-nav" aria-label="Sections">
+      <a href="#learn">Learn</a>
+      <a href="#practice">Practice</a>
+      <a href="#teacher">Teacher view</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">For Classes 6–10 · Government and private schools</p>
+      <h1>Learn by speaking.<br>Understand in your language.</h1>
+      <p class="hero-sub">Many students speak Telugu or Hindi fluently, but typing English is hard.
+      SwarVidya lets a student ask a doubt by voice, hear a simple spoken answer,
+      and practice — all without typing.</p>
+      <a class="btn btn-primary" href="#learn">Start learning</a>
+    </div>
+  </section>
+
+  <section id="learn" class="section">
+    <div class="wrap">
+      <h2>Ask your doubt</h2>
+      <p class="section-sub">Pick your class and subject, tap the mic, and speak. No mic? Type instead — it works the same.</p>
+
+      <div class="card learn-card">
+        <div class="selectors">
+          <label>
+            Class
+            <select id="classSelect">
+              <option>Class 6</option>
+              <option>Class 7</option>
+              <option selected>Class 8</option>
+              <option>Class 9</option>
+              <option>Class 10</option>
+            </select>
+          </label>
+          <label>
+            Subject
+            <select id="subjectSelect">
+              <option>Maths</option>
+              <option selected>Science</option>
+              <option>English</option>
+              <option>Social</option>
+            </select>
+          </label>
+          <label>
+            Language
+            <select id="languageSelect">
+              <option value="en" selected>Simple English</option>
+              <option value="te">Telugu</option>
+              <option value="hi">Hindi</option>
+            </select>
+          </label>
+        </div>
+
+        <button id="micBtn" class="mic-btn" type="button" aria-label="Tap and speak your doubt">
+          <span class="mic-icon" aria-hidden="true">🎤</span>
+          <span id="micLabel">Tap and speak</span>
+        </button>
+        <p id="micStatus" class="mic-status" role="status">Try asking: “What is photosynthesis?”</p>
+
+        <div class="fallback">
+          <label for="textInput">Or type your doubt</label>
+          <div class="fallback-row">
+            <input id="textInput" type="text" placeholder="e.g. What is a fraction?" autocomplete="off">
+            <button id="askBtn" class="btn btn-primary" type="button">Ask</button>
+          </div>
+        </div>
+
+        <div id="transcriptBox" class="transcript" hidden>
+          <span class="transcript-label">You asked</span>
+          <p id="transcriptText"></p>
+        </div>
+
+        <div id="answerBox" class="answer" hidden>
+          <span class="answer-label">SwarVidya answers</span>
+          <p id="answerText"></p>
+          <button id="listenBtn" class="btn btn-ghost" type="button">🔊 Listen to the answer</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="practice" class="section section-alt">
+    <div class="wrap">
+      <h2>Practice by voice</h2>
+      <p class="section-sub">One small question at a time. Answer by speaking or typing, and get feedback right away.</p>
+
+      <div class="card practice-card">
+        <p id="quizTopic" class="quiz-topic">Science · Photosynthesis</p>
+        <p id="quizQuestion" class="quiz-question">Which gas do plants take in from the air to make food?</p>
+
+        <button id="quizMicBtn" class="mic-btn mic-btn-small" type="button" aria-label="Tap and speak your answer">
+          <span class="mic-icon" aria-hidden="true">🎤</span>
+          <span id="quizMicLabel">Answer by voice</span>
+        </button>
+
+        <div class="fallback-row">
+          <input id="quizInput" type="text" placeholder="Or type your answer" autocomplete="off">
+          <button id="quizCheckBtn" class="btn btn-primary" type="button">Check</button>
+        </div>
+
+        <p id="quizFeedback" class="quiz-feedback" role="status"></p>
+        <div class="quiz-meta">
+          <span>Score: <strong id="quizScore">0 / 0</strong></span>
+          <button id="quizNextBtn" class="btn btn-ghost" type="button">Next question</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="teacher" class="section">
+    <div class="wrap">
+      <h2>Teacher view</h2>
+      <p class="section-sub">What the class practiced, and where students are stuck — so the next lesson fixes the real gaps.</p>
+
+      <div class="stats">
+        <div class="stat card">
+          <span class="stat-value" id="statAttempts">0</span>
+          <span class="stat-label">Questions attempted</span>
+        </div>
+        <div class="stat card">
+          <span class="stat-value" id="statCorrect">0</span>
+          <span class="stat-label">Answered correctly</span>
+        </div>
+        <div class="stat card">
+          <span class="stat-value" id="statDoubts">0</span>
+          <span class="stat-label">Doubts asked</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Weak topics</h3>
+        <ul id="weakTopics" class="plain-list">
+          <li>No practice yet. Weak topics will appear here.</li>
+        </ul>
+        <h3>Recent doubts</h3>
+        <ul id="recentDoubts" class="plain-list">
+          <li>No doubts asked yet.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>Speak your doubt</strong> — in Telugu, Hindi or simple English.</li>
+        <li><strong>Hear a simple answer</strong> — short words, one daily-life example.</li>
+        <li><strong>Practice by voice</strong> — one question, instant feedback.</li>
+        <li><strong>Teacher sees progress</strong> — weak topics, ready for the next class.</li>
+      </ol>
+      <p class="why">Built for Indian classrooms: shared family phones, first-generation learners,
+      and students who speak confidently but type slowly. Voice removes the typing barrier.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>SwarVidya — a voice-first learning companion for Indian school students.</p>
+    <p class="footer-small">Built for the Scaler × Wispr Flow “India Runs on Voice” hackathon, Round 2. One core flow, working end to end.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
